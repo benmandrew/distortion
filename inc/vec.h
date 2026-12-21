@@ -7,12 +7,7 @@ template <typename T>
 struct vec4 {
     T r, g, b, a;
 
-    static constexpr const vec4 zero = {
-        static_cast<T>(0),
-        static_cast<T>(0),
-        static_cast<T>(0),
-        static_cast<T>(255),
-    };
+    static const vec4 zero;
 
     template <typename U>
     static vec4 create(U r, U g, U b, U a);
@@ -36,6 +31,15 @@ struct vec4 {
 
     vec4 rgb_to_hsv() const;
     vec4 hsv_to_rgb() const;
+};
+
+// Defined after the class, where vec4 is a complete type
+template <typename T>
+inline constexpr vec4<T> vec4<T>::zero = {
+    static_cast<T>(0),
+    static_cast<T>(0),
+    static_cast<T>(0),
+    static_cast<T>(255),
 };
 
 template <typename T>
