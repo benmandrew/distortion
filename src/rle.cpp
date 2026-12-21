@@ -74,8 +74,20 @@ void Rle::add_noise_rows(double stddev = 1.0) {
         int runs_in_row = 0;
         int row_len = 0;
         while (row_len < w) {
-            row_len += lengths[n_prev_runs + runs_in_row];
+            int idx = n_prev_runs + runs_in_row;
+            row_len += lengths[idx];
             runs_in_row++;
+            // Split a run that carries on into the next row
+            if (row_len > w) {
+                int rest = row_len - w;
+                lengths[idx] -= rest;
+                lengths.insert(lengths.begin() + idx + 1,
+                               rest);
+                ivec4 colour = colours[idx];
+                colours.insert(colours.begin() + idx + 1,
+                               colour);
+                row_len = w;
+            }
         }
         row_len = 0;
         for (int i = 0; i < runs_in_row; i++) {
