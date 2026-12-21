@@ -57,6 +57,10 @@ void Rle::add_noise(double stddev = 1.0) {
         total_len += lengths[i];
         if (total_len > target_len) {
             lengths[i] -= total_len - target_len;
+            // The image is full, so drop the later runs
+            for (int k = i + 1; k < rl_len; k++) {
+                lengths[k] = 0;
+            }
             break;
         }
     }

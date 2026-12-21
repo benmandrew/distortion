@@ -17,6 +17,9 @@ add_subdirectory(lodepng)
 add_subdirectory(inc)
 add_subdirectory(src)
 
+enable_testing()
+add_subdirectory(tests)
+
 target_include_directories(
     Distortion PUBLIC
     "${PROJECT_BINARY_DIR}"
