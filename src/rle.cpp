@@ -1,18 +1,19 @@
 #include "rle.h"
 
 void Rle::encode(const std::vector<ivec4>& data) {
-    const auto& v = data[0];
+    ivec4 v = data[0];
     int runlength = 1;
     int i = 1;
     int len = data.size();
-    std::vector<int> lengths;
-    std::vector<ivec4> colours;
+    lengths.clear();
+    colours.clear();
     while (i < len) {
         const auto& v_tmp = data[i];
         if (v.r != v_tmp.r || v.g != v_tmp.g ||
             v.b != v_tmp.b || v.a != v_tmp.a) {
             lengths.push_back(runlength);
             colours.push_back(v);
+            v = v_tmp;
             runlength = 1;
         } else {
             runlength++;
